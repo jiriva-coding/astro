@@ -1,205 +1,85 @@
 ---
-const siteTitle = 'My Astro Site';
-const pageTitle = 'Why Static Sites Are Fast';
-const pageDescription = 'Explore the performance benefits of static site generation.';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/dates';
+
 const publishDate = new Date('2025-02-10');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{pageTitle} | {siteTitle}</title>
-		<meta name="description" content={pageDescription} />
-		<meta property="og:title" content={`${pageTitle} | ${siteTitle}`} />
-		<meta property="og:description" content={pageDescription} />
-		<meta property="og:type" content="article" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={`${pageTitle} | ${siteTitle}`} />
-		<meta name="twitter:description" content={pageDescription} />
-		<style>
-			*,
-			*::before,
-			*::after {
-				box-sizing: border-box;
-				margin: 0;
-				padding: 0;
-			}
-			body {
-				font-family: system-ui, -apple-system, sans-serif;
-				line-height: 1.6;
-				color: #1a1a2e;
-				background-color: #f8f9fa;
-			}
-			a {
-				color: #4361ee;
-				text-decoration: none;
-			}
-			a:hover {
-				text-decoration: underline;
-			}
-		</style>
-	</head>
-	<body>
-		<nav class="main-nav">
-			<div class="nav-inner">
-				<a href="/" class="nav-logo">My Astro Site</a>
-				<ul class="nav-links">
-					<li><a href="/">Home</a></li>
-					<li><a href="/blog">Blog</a></li>
-					<li><a href="/projects">Projects</a></li>
-					<li><a href="/about">About</a></li>
-					<li><a href="/contact">Contact</a></li>
-				</ul>
-			</div>
-		</nav>
+<BaseLayout
+	title="Why Static Sites Are Fast"
+	description="Explore the performance benefits of static site generation."
+	type="article"
+>
+	<article class="blog-post">
+		<header class="post-header">
+			<h1>Why Static Sites Are Fast</h1>
+			<time class="post-date" datetime={publishDate.toISOString()}>
+				{formatDate(publishDate)}
+			</time>
+		</header>
 
-		<main class="container">
-			<article class="blog-post">
-				<header class="post-header">
-					<h1>{pageTitle}</h1>
-					<time class="post-date" datetime={publishDate.toISOString()}>
-						{publishDate.toLocaleDateString('en-US', {
-							year: 'numeric',
-							month: 'long',
-							day: 'numeric',
-						})}
-					</time>
-				</header>
+		<div class="prose">
+			<p>
+				Static sites have made a massive comeback, and for good reason. By pre-rendering
+				pages at build time, static sites eliminate the need for server-side processing
+				on every request.
+			</p>
 
-				<div class="prose">
-					<p>
-						Static sites have made a massive comeback, and for good reason. By pre-rendering
-						pages at build time, static sites eliminate the need for server-side processing
-						on every request.
-					</p>
+			<h2>No Server Required</h2>
+			<p>
+				Static files can be served from a CDN, which means your content is delivered
+				from the edge location closest to your visitor. This dramatically reduces
+				latency.
+			</p>
 
-					<h2>No Server Required</h2>
-					<p>
-						Static files can be served from a CDN, which means your content is delivered
-						from the edge location closest to your visitor. This dramatically reduces
-						latency.
-					</p>
+			<h2>Security Benefits</h2>
+			<p>
+				With no server-side code running, the attack surface is significantly reduced.
+				There are no databases to inject, no server processes to exploit.
+			</p>
 
-					<h2>Security Benefits</h2>
-					<p>
-						With no server-side code running, the attack surface is significantly reduced.
-						There are no databases to inject, no server processes to exploit.
-					</p>
+			<h2>Cost Efficiency</h2>
+			<p>
+				Hosting static files is incredibly cheap — often free. Services like Netlify,
+				Vercel, and Cloudflare Pages offer generous free tiers for static sites.
+			</p>
+		</div>
 
-					<h2>Cost Efficiency</h2>
-					<p>
-						Hosting static files is incredibly cheap — often free. Services like Netlify,
-						Vercel, and Cloudflare Pages offer generous free tiers for static sites.
-					</p>
-				</div>
+		<a href="/blog" class="back-link">&larr; Back to Blog</a>
+	</article>
+</BaseLayout>
 
-				<a href="/blog" class="back-link">&larr; Back to Blog</a>
-			</article>
-		</main>
-
-		<footer class="main-footer">
-			<div class="footer-inner">
-				<p>&copy; {new Date().getFullYear()} My Astro Site. All rights reserved.</p>
-				<ul class="footer-links">
-					<li><a href="/about">About</a></li>
-					<li><a href="/contact">Contact</a></li>
-					<li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-				</ul>
-			</div>
-		</footer>
-
-		<style>
-			.main-nav {
-				background: #1a1a2e;
-				padding: 1rem 0;
-			}
-			.nav-inner {
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 0 1.5rem;
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-			}
-			.nav-logo {
-				color: #fff;
-				font-weight: 700;
-				font-size: 1.2rem;
-			}
-			.nav-links {
-				display: flex;
-				list-style: none;
-				gap: 1.5rem;
-			}
-			.nav-links a {
-				color: #e0e0e0;
-				font-size: 0.95rem;
-			}
-			.nav-links a:hover {
-				color: #fff;
-			}
-			.container {
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 2rem 1.5rem;
-			}
-			.blog-post {
-				max-width: 65ch;
-			}
-			.post-header {
-				margin-bottom: 2rem;
-			}
-			.post-header h1 {
-				font-size: 2rem;
-				margin-bottom: 0.5rem;
-			}
-			.post-date {
-				color: #888;
-				font-size: 0.95rem;
-			}
-			.prose p {
-				margin-bottom: 1rem;
-			}
-			.prose h2 {
-				margin-top: 2rem;
-				margin-bottom: 0.75rem;
-			}
-			.prose code {
-				background: #e9ecef;
-				padding: 0.15rem 0.4rem;
-				border-radius: 4px;
-				font-size: 0.9em;
-			}
-			.back-link {
-				display: inline-block;
-				margin-top: 2rem;
-				color: #4361ee;
-			}
-			.main-footer {
-				background: #1a1a2e;
-				color: #e0e0e0;
-				padding: 2rem 0;
-				margin-top: 4rem;
-			}
-			.footer-inner {
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 0 1.5rem;
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-			}
-			.footer-links {
-				display: flex;
-				list-style: none;
-				gap: 1.5rem;
-			}
-			.footer-links a {
-				color: #e0e0e0;
-			}
-		</style>
-	</body>
-</html>
+<style>
+	.blog-post {
+		max-width: 65ch;
+	}
+	.post-header {
+		margin-bottom: 2rem;
+	}
+	.post-header h1 {
+		font-size: 2rem;
+		margin-bottom: 0.5rem;
+	}
+	.post-date {
+		color: #888;
+		font-size: 0.95rem;
+	}
+	.prose p {
+		margin-bottom: 1rem;
+	}
+	.prose h2 {
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+	}
+	.prose code {
+		background: #e9ecef;
+		padding: 0.15rem 0.4rem;
+		border-radius: 4px;
+		font-size: 0.9em;
+	}
+	.back-link {
+		display: inline-block;
+		margin-top: 2rem;
+		color: #4361ee;
+	}
+</style>
