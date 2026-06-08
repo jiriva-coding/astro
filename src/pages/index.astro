@@ -1,15 +1,230 @@
 ---
+const posts = [
+	{
+		title: 'Getting Started with Astro',
+		description: 'Learn the basics of Astro and build your first site.',
+		date: new Date('2025-01-15'),
+		slug: 'getting-started',
+	},
+	{
+		title: 'Why Static Sites Are Fast',
+		description: 'Explore the performance benefits of static site generation.',
+		date: new Date('2025-02-10'),
+		slug: 'static-sites',
+	},
+	{
+		title: 'Component Islands Explained',
+		description: 'Understand the islands architecture that makes Astro unique.',
+		date: new Date('2025-03-05'),
+		slug: 'component-islands',
+	},
+];
+
+const siteTitle = 'My Astro Site';
+const pageTitle = 'Home';
+const pageDescription = 'Welcome to my Astro site – a collection of posts and projects.';
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle} | {siteTitle}</title>
+		<meta name="description" content={pageDescription} />
+		<meta property="og:title" content={`${pageTitle} | ${siteTitle}`} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={`${pageTitle} | ${siteTitle}`} />
+		<meta name="twitter:description" content={pageDescription} />
+		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			body {
+				font-family: system-ui, -apple-system, sans-serif;
+				line-height: 1.6;
+				color: #1a1a2e;
+				background-color: #f8f9fa;
+			}
+			a {
+				color: #4361ee;
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+		</style>
 	</head>
 	<body>
-		<h1>My Astro Site</h1>
+		<nav class="main-nav">
+			<div class="nav-inner">
+				<a href="/" class="nav-logo">My Astro Site</a>
+				<ul class="nav-links">
+					<li><a href="/">Home</a></li>
+					<li><a href="/blog">Blog</a></li>
+					<li><a href="/projects">Projects</a></li>
+					<li><a href="/about">About</a></li>
+					<li><a href="/contact">Contact</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<main class="container">
+			<section class="hero">
+				<h1>Welcome to My Astro Site</h1>
+				<p>A minimal, fast, and modern website built with Astro.</p>
+			</section>
+
+			<section class="recent-posts">
+				<h2>Recent Posts</h2>
+				<ul class="card-grid">
+					{posts.map((post) => (
+						<li class="card">
+							<a href={`/blog/${post.slug}`}>
+								<h3 class="card-title">{post.title}</h3>
+								<p class="card-description">{post.description}</p>
+								<time class="card-date" datetime={post.date.toISOString()}>
+									{post.date.toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								</time>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+
+		<footer class="main-footer">
+			<div class="footer-inner">
+				<p>&copy; {new Date().getFullYear()} My Astro Site. All rights reserved.</p>
+				<ul class="footer-links">
+					<li><a href="/about">About</a></li>
+					<li><a href="/contact">Contact</a></li>
+					<li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+				</ul>
+			</div>
+		</footer>
+
+		<style>
+			.main-nav {
+				background: #1a1a2e;
+				padding: 1rem 0;
+			}
+			.nav-inner {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.nav-logo {
+				color: #fff;
+				font-weight: 700;
+				font-size: 1.2rem;
+			}
+			.nav-links {
+				display: flex;
+				list-style: none;
+				gap: 1.5rem;
+			}
+			.nav-links a {
+				color: #e0e0e0;
+				font-size: 0.95rem;
+			}
+			.nav-links a:hover {
+				color: #fff;
+			}
+			.container {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 2rem 1.5rem;
+			}
+			.hero {
+				text-align: center;
+				padding: 3rem 0;
+			}
+			.hero h1 {
+				font-size: 2.5rem;
+				margin-bottom: 0.5rem;
+			}
+			.hero p {
+				font-size: 1.2rem;
+				color: #555;
+			}
+			.recent-posts {
+				padding: 2rem 0;
+			}
+			.recent-posts h2 {
+				margin-bottom: 1.5rem;
+			}
+			.card-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 1.5rem;
+				list-style: none;
+			}
+			.card {
+				background: #fff;
+				border-radius: 8px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+				overflow: hidden;
+				transition: transform 0.2s, box-shadow 0.2s;
+			}
+			.card:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+			}
+			.card a {
+				display: block;
+				padding: 1.5rem;
+				color: inherit;
+			}
+			.card-title {
+				font-size: 1.15rem;
+				margin-bottom: 0.5rem;
+			}
+			.card-description {
+				color: #555;
+				font-size: 0.95rem;
+				margin-bottom: 0.75rem;
+			}
+			.card-date {
+				font-size: 0.85rem;
+				color: #888;
+			}
+			.main-footer {
+				background: #1a1a2e;
+				color: #e0e0e0;
+				padding: 2rem 0;
+				margin-top: 4rem;
+			}
+			.footer-inner {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.footer-links {
+				display: flex;
+				list-style: none;
+				gap: 1.5rem;
+			}
+			.footer-links a {
+				color: #e0e0e0;
+			}
+		</style>
 	</body>
 </html>
