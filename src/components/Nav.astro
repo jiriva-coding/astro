@@ -1,0 +1,46 @@
+---
+import { SITE_TITLE, NAV_LINKS } from '../utils/site';
+---
+
+<nav class="main-nav">
+	<div class="nav-inner">
+		<a href="/" class="nav-logo">{SITE_TITLE}</a>
+		<ul class="nav-links">
+			{NAV_LINKS.map((link) => (
+				<li><a href={link.href}>{link.label}</a></li>
+			))}
+		</ul>
+	</div>
+</nav>
+
+<style>
+	.main-nav {
+		background: #1a1a2e;
+		padding: 1rem 0;
+	}
+	.nav-inner {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.nav-logo {
+		color: #fff;
+		font-weight: 700;
+		font-size: 1.2rem;
+	}
+	.nav-links {
+		display: flex;
+		list-style: none;
+		gap: 1.5rem;
+	}
+	.nav-links a {
+		color: #e0e0e0;
+		font-size: 0.95rem;
+	}
+	.nav-links a:hover {
+		color: #fff;
+	}
+</style>

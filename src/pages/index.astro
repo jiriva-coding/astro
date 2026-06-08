@@ -1,15 +1,73 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+
+const posts = [
+	{
+		title: 'Getting Started with Astro',
+		description: 'Learn the basics of Astro and build your first site.',
+		date: new Date('2025-01-15'),
+		slug: 'getting-started',
+	},
+	{
+		title: 'Why Static Sites Are Fast',
+		description: 'Explore the performance benefits of static site generation.',
+		date: new Date('2025-02-10'),
+		slug: 'static-sites',
+	},
+	{
+		title: 'Component Islands Explained',
+		description: 'Understand the islands architecture that makes Astro unique.',
+		date: new Date('2025-03-05'),
+		slug: 'component-islands',
+	},
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>My Astro Site</h1>
-	</body>
-</html>
+<BaseLayout title="Home" description="Welcome to my Astro site – a collection of posts and projects.">
+	<section class="hero">
+		<h1>Welcome to My Astro Site</h1>
+		<p>A minimal, fast, and modern website built with Astro.</p>
+	</section>
+
+	<section class="recent-posts">
+		<h2>Recent Posts</h2>
+		<ul class="card-grid">
+			{posts.map((post) => (
+				<Card
+					title={post.title}
+					description={post.description}
+					date={post.date}
+					href={`/blog/${post.slug}`}
+				/>
+			))}
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		text-align: center;
+		padding: 3rem 0;
+	}
+	.hero h1 {
+		font-size: 2.5rem;
+		margin-bottom: 0.5rem;
+	}
+	.hero p {
+		font-size: 1.2rem;
+		color: #555;
+	}
+	.recent-posts {
+		padding: 2rem 0;
+	}
+	.recent-posts h2 {
+		margin-bottom: 1.5rem;
+	}
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.5rem;
+		list-style: none;
+	}
+</style>

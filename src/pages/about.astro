@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="Learn more about the person behind this site and what drives them.">
+	<h1>About Me</h1>
+
+	<div class="prose">
+		<p>
+			Hi, I'm a web developer passionate about building fast, accessible, and
+			beautiful websites. I specialize in modern web technologies and love exploring
+			new tools and frameworks.
+		</p>
+
+		<h2>What I Do</h2>
+		<p>
+			I build websites and web applications using modern frameworks like Astro, React,
+			and Svelte. I care deeply about performance, accessibility, and user experience.
+		</p>
+
+		<h2>Skills</h2>
+		<ul class="skills-list">
+			<li>HTML, CSS, JavaScript, TypeScript</li>
+			<li>Astro, React, Svelte</li>
+			<li>Node.js, Deno</li>
+			<li>Git, CI/CD, Cloud Deployment</li>
+		</ul>
+	</div>
+</BaseLayout>
+
+<style>
+	h1 {
+		margin-bottom: 1.5rem;
+	}
+	.prose {
+		max-width: 65ch;
+	}
+	.prose p {
+		margin-bottom: 1rem;
+	}
+	.prose h2 {
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+	}
+	.skills-list {
+		padding-left: 1.5rem;
+	}
+	.skills-list li {
+		margin-bottom: 0.5rem;
+	}
+</style>

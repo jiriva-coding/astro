@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+
+const posts = [
+	{
+		title: 'Getting Started with Astro',
+		description: 'Learn the basics of Astro and build your first site.',
+		date: new Date('2025-01-15'),
+		slug: 'getting-started',
+	},
+	{
+		title: 'Why Static Sites Are Fast',
+		description: 'Explore the performance benefits of static site generation.',
+		date: new Date('2025-02-10'),
+		slug: 'static-sites',
+	},
+	{
+		title: 'Component Islands Explained',
+		description: 'Understand the islands architecture that makes Astro unique.',
+		date: new Date('2025-03-05'),
+		slug: 'component-islands',
+	},
+	{
+		title: 'Deploying to the Edge',
+		description: 'How to deploy your Astro site to edge networks for global performance.',
+		date: new Date('2025-04-20'),
+		slug: 'deploying-edge',
+	},
+	{
+		title: 'Content Collections Deep Dive',
+		description: 'Master Astro content collections for type-safe content management.',
+		date: new Date('2025-05-12'),
+		slug: 'content-collections',
+	},
+];
+---
+
+<BaseLayout title="Blog" description="Read the latest articles about web development, Astro, and more.">
+	<h1>Blog</h1>
+	<p class="page-subtitle">The latest articles about web development and Astro.</p>
+
+	<ul class="card-grid">
+		{posts.map((post) => (
+			<Card
+				title={post.title}
+				description={post.description}
+				date={post.date}
+				href={`/blog/${post.slug}`}
+			/>
+		))}
+	</ul>
+</BaseLayout>
+
+<style>
+	h1 {
+		margin-bottom: 0.5rem;
+	}
+	.page-subtitle {
+		color: #555;
+		margin-bottom: 2rem;
+	}
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.5rem;
+		list-style: none;
+	}
+</style>

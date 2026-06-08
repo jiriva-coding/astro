@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/dates';
+
+const publishDate = new Date('2025-02-10');
+---
+
+<BaseLayout
+	title="Why Static Sites Are Fast"
+	description="Explore the performance benefits of static site generation."
+	type="article"
+>
+	<article class="blog-post">
+		<header class="post-header">
+			<h1>Why Static Sites Are Fast</h1>
+			<time class="post-date" datetime={publishDate.toISOString()}>
+				{formatDate(publishDate)}
+			</time>
+		</header>
+
+		<div class="prose">
+			<p>
+				Static sites have made a massive comeback, and for good reason. By pre-rendering
+				pages at build time, static sites eliminate the need for server-side processing
+				on every request.
+			</p>
+
+			<h2>No Server Required</h2>
+			<p>
+				Static files can be served from a CDN, which means your content is delivered
+				from the edge location closest to your visitor. This dramatically reduces
+				latency.
+			</p>
+
+			<h2>Security Benefits</h2>
+			<p>
+				With no server-side code running, the attack surface is significantly reduced.
+				There are no databases to inject, no server processes to exploit.
+			</p>
+
+			<h2>Cost Efficiency</h2>
+			<p>
+				Hosting static files is incredibly cheap — often free. Services like Netlify,
+				Vercel, and Cloudflare Pages offer generous free tiers for static sites.
+			</p>
+		</div>
+
+		<a href="/blog" class="back-link">&larr; Back to Blog</a>
+	</article>
+</BaseLayout>
+
+<style>
+	.blog-post {
+		max-width: 65ch;
+	}
+	.post-header {
+		margin-bottom: 2rem;
+	}
+	.post-header h1 {
+		font-size: 2rem;
+		margin-bottom: 0.5rem;
+	}
+	.post-date {
+		color: #888;
+		font-size: 0.95rem;
+	}
+	.prose p {
+		margin-bottom: 1rem;
+	}
+	.prose h2 {
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+	}
+	.prose code {
+		background: #e9ecef;
+		padding: 0.15rem 0.4rem;
+		border-radius: 4px;
+		font-size: 0.9em;
+	}
+	.back-link {
+		display: inline-block;
+		margin-top: 2rem;
+		color: #4361ee;
+	}
+</style>
