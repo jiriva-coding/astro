@@ -1,15 +1,38 @@
 ---
+import { SITE_CONFIG, getFullTitle, getCanonicalUrl } from '../utils/site-config';
+import { NAV_ITEMS, isActivePath } from '../utils/navigation';
+
+const title = getFullTitle();
+const canonicalUrl = getCanonicalUrl('/');
+const currentPath = '/';
 ---
 
-<html lang="en">
+<html lang={SITE_CONFIG.lang}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={SITE_CONFIG.description} />
+		<meta name="author" content={SITE_CONFIG.author} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{title}</title>
 	</head>
 	<body>
-		<h1>My Astro Site</h1>
+		<nav>
+			<ul>
+				{NAV_ITEMS.map((item) => (
+					<li>
+						<a href={item.href} aria-current={isActivePath(item.href, currentPath) ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<main>
+			<h1>{SITE_CONFIG.title}</h1>
+			<p>{SITE_CONFIG.description}</p>
+		</main>
 	</body>
 </html>
